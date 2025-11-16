@@ -189,7 +189,7 @@ class EventApproach:
                 count_tasks_processed += 1
                 total_count_tasks += 1
 
-            if curr_event.get_type() == COMPUTER1_EVENT:  # компьютер 2 обработал заявку
+            if curr_event.get_type() == COMPUTER2_EVENT:  # компьютер 2 обработал заявку
                 self._computer2.set_state("free")
 
                 count_tasks_processed += 1
