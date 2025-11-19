@@ -37,7 +37,7 @@ class IntervalParamsFrame(tk.Frame):
 
         lbl_plus_minus = tk.Label(master=self, text="±")
         lbl_plus_minus.config(
-            background="#3D517F",
+            background=ConfigGUI.RED,
             font=(ConfigGUI.FONT, 18, ConfigGUI.FONT_STYLE),
             foreground=ConfigGUI.WHITE
         )
@@ -55,7 +55,7 @@ class IntervalParamsFrame(tk.Frame):
 
         lbl_minutes = tk.Label(master=self, text="минут")
         lbl_minutes.config(
-            background="#3D517F",
+            background=ConfigGUI.RED,
             font=(ConfigGUI.FONT, 18, ConfigGUI.FONT_STYLE),
             foreground=ConfigGUI.WHITE
         )

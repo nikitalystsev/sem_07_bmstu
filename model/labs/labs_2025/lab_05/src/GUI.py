@@ -44,7 +44,7 @@ class MyWindow(tk.Tk):
         # frames
         # -----------------------------------------------
         self._frame_widgets = self.__create_frame(master=self)
-        self._frame_widgets.config(bg="#3D517F", width=400)
+        self._frame_widgets.config(bg=self.cfgWin.RED, width=400)
         self._frame_widgets.columnconfigure(1, weight=1)
         self._frame_widgets.pack(side=tk.LEFT, fill="both")
 
@@ -59,7 +59,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Информационный центр"
         )
         self._lbl_center.config(
-            font=(self.cfgWin.FONT, 25, self.cfgWin.FONT_STYLE), background="#3D517F"
+            font=(self.cfgWin.FONT, 25, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
         )
         self._lbl_center.grid(
             row=0, column=0, columnspan=4, padx=10, pady=15
@@ -69,7 +69,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Клиенты"
         )
         self._lbl_clients.config(
-            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background="#3D517F"
+            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
         )
         self._lbl_clients.grid(
             row=1, column=0, columnspan=4, sticky='wens', padx=10, pady=5
@@ -79,7 +79,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Интервал прихода клиентов"
         )
         self._lbl_client.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
             anchor="w"
         )
         self._lbl_client.grid(
@@ -97,7 +97,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Операторы"
         )
         self._lbl_operators.config(
-            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background="#3D517F"
+            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
         )
         self._lbl_operators.grid(
             row=4, column=0, columnspan=4, sticky='wens', padx=10, pady=5
@@ -107,7 +107,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Время обслуживания оператора 1"
         )
         self._lbl_operator1.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
             anchor="w"
         )
         self._lbl_operator1.grid(
@@ -126,7 +126,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Время обслуживания оператора 2"
         )
         self._lbl_operator2.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
             anchor="w"
         )
         self._lbl_operator2.grid(
@@ -144,7 +144,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Время обслуживания оператора 3"
         )
         self._lbl_operator3.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
             anchor="w"
         )
         self._lbl_operator3.grid(
@@ -163,7 +163,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Компьютеры"
         )
         self._lbl_computers.config(
-            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background="#3D517F"
+            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
         )
         self._lbl_computers.grid(
             row=11, column=0, columnspan=4, sticky='wens', padx=10, pady=5
@@ -173,7 +173,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Время обработки компьютера 1"
         )
         self._lbl_computer1.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
             anchor="w"
         )
         self._lbl_computer1.grid(
@@ -193,7 +193,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="минут"
         )
         self._lbl_computer1_minutes.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
             anchor="w"
         )
         self._lbl_computer1_minutes.grid(
@@ -204,7 +204,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Время обработки компьютера 2"
         )
         self._lbl_computer2.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
             anchor="w"
         )
         self._lbl_computer2.grid(
@@ -224,7 +224,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="минут"
         )
         self._lbl_computer2_minutes.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
             anchor="w"
         )
         self._lbl_computer2_minutes.grid(
@@ -235,7 +235,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Запросы"
         )
         self._lbl_computers.config(
-            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background="#3D517F"
+            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
         )
         self._lbl_computers.grid(
             row=14, column=0, columnspan=4, sticky='wens', padx=10, pady=10
@@ -245,7 +245,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Количество запросов"
         )
         self._lbl_count_tasks.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
         )
         self._lbl_count_tasks.grid(
             row=15, column=0, sticky='wens', padx=10, pady=10
@@ -277,7 +277,7 @@ class MyWindow(tk.Tk):
 
         self._table = Table(master=self._frame_results)
         self._table.config(background="#b0b0b0")
-        self._table.pack(pady=15)
+        self._table.pack(pady=15, side=tk.BOTTOM)
 
     # def __create_display(self, master: tk.Tk | tk.Frame) -> intensity_matrix.Display:
     #     """
@@ -591,10 +591,17 @@ class MyWindow(tk.Tk):
         if not data:
             return
 
-        self._table.create_and_place_table(1, 4, [""], [
-            "Отказано", "Обслужено", "Общее число запросов", "Вероятность отказа"])
+        # self._table.create_and_place_table(1, 4, [""], [
+        #     "Отказано", "Обслужено", "Общее число запросов", "Вероятность отказа"])
 
-        data = [[f"{data[0]}", f"{data[1]}", f"{data[2]}", f"{data[3]: .3f}"]]
+        self._table.create_and_place_table(4, 1, [
+            "Отказано", "Обслужено", "Общее число запросов", "Вероятность отказа"], [""]
+        )
+
+        # data = [[f"{data[0]}", f"{data[1]}", f"{data[2]}", f"{data[3]: .3f}"]]
+
+        data = [[f"{data[0]}"], [f"{data[1]}"],
+                [f"{data[2]}"], [f"{data[3]: .3f}"]]
 
         self._table.set_data(data=data)
 
