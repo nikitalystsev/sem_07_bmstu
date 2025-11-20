@@ -37,7 +37,7 @@ class IntervalParamsFrame(tk.Frame):
 
         lbl_plus_minus = tk.Label(master=self, text="±")
         lbl_plus_minus.config(
-            background=ConfigGUI.RED,
+            background="#3D517F",
             font=(ConfigGUI.FONT, 18, ConfigGUI.FONT_STYLE),
             foreground=ConfigGUI.WHITE
         )
@@ -55,7 +55,7 @@ class IntervalParamsFrame(tk.Frame):
 
         lbl_minutes = tk.Label(master=self, text="минут")
         lbl_minutes.config(
-            background=ConfigGUI.RED,
+            background="#3D517F",
             font=(ConfigGUI.FONT, 18, ConfigGUI.FONT_STYLE),
             foreground=ConfigGUI.WHITE
         )
@@ -73,6 +73,15 @@ class IntervalParamsFrame(tk.Frame):
             return None
 
         return self._widgets[0].get(), self._widgets[2].get()
+
+    def change_lbl_minutes_title(self, new_title: str):
+        """
+        Метод чисто для изменения заголовка одного лейбла
+        """
+        if not self._widgets:
+            return None
+
+        self._widgets[-1].config(text=new_title)
 
     def clear(self):
         """

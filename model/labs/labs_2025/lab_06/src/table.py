@@ -27,9 +27,10 @@ class Table(tk.Frame):
             text=text,
             font=(cfg.ConfigGUI.FONT, 15, cfg.ConfigGUI.FONT_STYLE),
             background="#b0b0b0",
-            width=25
+            width=72
         )
 
+# cfg.ConfigGUI.RED
     def __create_headers(self, cnt_rows: int, cnt_cols: int, row_headers: list, col_headers: list):
         """
         Метод, создающий заголовки таблицы
@@ -39,11 +40,11 @@ class Table(tk.Frame):
 
         for i in range(cnt_rows):
             curr_label_row = self.__create_label(row_headers[i])
-            # curr_label_row.config(width=0)
             self.list_labels_row.append(curr_label_row)
 
         for i in range(cnt_cols):
             curr_label_col = self.__create_label(col_headers[i])
+            curr_label_col.config(width=25)
             self.list_labels_col.append(curr_label_col)
 
     def __create_table(self, cnt_rows: int, cnt_cols: int):

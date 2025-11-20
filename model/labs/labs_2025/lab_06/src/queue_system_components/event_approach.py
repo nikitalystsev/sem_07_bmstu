@@ -1,11 +1,10 @@
 
-from event import Event, EventTypes
-from voice_robot_assistant import VoiceRobotAssistant
-from client import Client
-from my_operator import Operator
-from buffer_memory import BufferMemory
-from patient_generator import PatientGenerator
-from distributions import UniformDistribution, ExponentialDistribution, PoissonDistribution
+from queue_system_components.event import Event, EventTypes
+from queue_system_components.voice_robot_assistant import VoiceRobotAssistant
+from queue_system_components.client import Client
+from queue_system_components.my_operator import Operator
+from queue_system_components.buffer_memory import BufferMemory
+from queue_system_components.impatient_generator import ImpatientGenerator
 
 
 class SBS:
@@ -59,7 +58,7 @@ class EventApproach:
         voice_robot_assistant: VoiceRobotAssistant,
         buffer_memory: BufferMemory,
         operators: list[Operator],
-        patient_generator: PatientGenerator,
+        impatient_generator: ImpatientGenerator,
         count_tasks: int
     ) -> None:
         """
@@ -69,7 +68,7 @@ class EventApproach:
         self._voice_robot_assistant = voice_robot_assistant
         self._buffer_memory = buffer_memory
         self._operators = operators
-        self._patient_generator = patient_generator
+        self._impatient_generator = impatient_generator
 
         self._count_tasks = count_tasks
 
@@ -105,12 +104,20 @@ class EventApproach:
 
         count_tasks_processed_by_robot = 0
 
+        count_tasks_processed_by_operator_from_buffer = 0
+
+        count_tasks_processed_by_operator_immediately = 0
+
         count_tasks_impatient = 0
 
         total_count_tasks = 0
 
-        while count_tasks_processed < self._count_tasks:
-            # print("[+] loop...")
+        ind = 0
+        while total_count_tasks < self._count_tasks:
+
+            if ind < 10:
+                print(f"ind = {ind}")
+                print("[+] loop...")
 
             curr_event = self._sbs.get_event()
 
@@ -128,8 +135,7 @@ class EventApproach:
                 else:
                     for i in range(len(self._operators)):
                         if self._operators[i].is_free():
-                            # print(f"cnt_free = {cnt_free}")
-                            # cnt_free += 1
+                            print("here")
                             self._operators[i].set_state("busy")
                             operator_time = self._operators[i].get_operator_task_time(
                             )
@@ -140,11 +146,13 @@ class EventApproach:
                                 self._event_types.operator(i)
                             )
                             self._sbs.add_event(next_operator_event)
+
+                            count_tasks_processed_by_operator_immediately += 1
                             break
                     else:
                         #     print("add_impatient_time")
                         curr_event.set_imptient_time(
-                            self._patient_generator.get_impatient_time()
+                            self._impatient_generator.get_impatient_time()
                         )
                         self._buffer_memory.write_request(curr_event)
 
@@ -184,27 +192,7 @@ class EventApproach:
                         # компьютер 1 обрабатывает заявку
                         self._operators[i].set_state("busy")
 
-        return count_tasks_processed, count_tasks_impatient, count_tasks_processed_by_robot, total_count_tasks, self._buffer_memory.length()
+                        count_tasks_processed_by_operator_from_buffer += 1
 
-
-def main():
-    event_approach = EventApproach(
-        client=Client(UniformDistribution(0.01, 0.1)),
-        voice_robot_assistant=VoiceRobotAssistant(P=0.15),
-        buffer_memory=BufferMemory(),
-        operators=[Operator(UniformDistribution(1, 5))],
-        patient_generator=PatientGenerator(ExponentialDistribution(0.2)),
-        count_tasks=7000
-    )
-
-    count_tasks_processed, count_tasks_impatient, count_tasks_processed_by_robot, total_count_tasks, count_tasks_in_buffer = event_approach.run()
-
-    print(f"\ncount_tasks_processed = {count_tasks_processed}")
-    print(f"count_tasks_processed_by_robot = {count_tasks_processed_by_robot}")
-    print(f"count_tasks_impatient = {count_tasks_impatient}")
-    print(f"count_tasks_in_buffer = {count_tasks_in_buffer}")
-    print(f"total_count_tasks = {total_count_tasks}")
-
-
-if __name__ == '__main__':
-    main()
+            ind += 1
+        return total_count_tasks, count_tasks_processed, count_tasks_processed_by_robot, count_tasks_processed_by_operator_from_buffer, count_tasks_processed_by_operator_immediately, count_tasks_impatient, self._buffer_memory.length(), count_tasks_impatient / (count_tasks_impatient + count_tasks_processed)

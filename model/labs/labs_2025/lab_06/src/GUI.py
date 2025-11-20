@@ -10,8 +10,9 @@ from queue_system_components.distributions import UniformDistribution
 from queue_system_components.event_approach import EventApproach
 from queue_system_components.client import Client
 from queue_system_components.buffer_memory import BufferMemory
-from labs_2025.lab_06.src.queue_system_components.с import Computer
 from queue_system_components.my_operator import Operator
+from queue_system_components.voice_robot_assistant import VoiceRobotAssistant
+from queue_system_components.impatient_generator import ImpatientGenerator
 
 from table import Table
 
@@ -31,7 +32,7 @@ class MyWindow(tk.Tk):
 
         self.cfgWin = cfg.ConfigGUI()
 
-        self.title("Лабораторная №5, Лысцев Никита ИУ7-73Б")
+        self.title("Лабораторная №6, Лысцев Никита ИУ7-73Б")
 
         self.update_idletasks()
 
@@ -44,7 +45,7 @@ class MyWindow(tk.Tk):
         # frames
         # -----------------------------------------------
         self._frame_widgets = self.__create_frame(master=self)
-        self._frame_widgets.config(bg=self.cfgWin.RED, width=400)
+        self._frame_widgets.config(bg="#3D517F", width=400)
         self._frame_widgets.columnconfigure(1, weight=1)
         self._frame_widgets.pack(side=tk.LEFT, fill="both")
 
@@ -56,10 +57,10 @@ class MyWindow(tk.Tk):
         # # -----------------------------------------------
 
         self._lbl_center = self.__create_label(
-            master=self._frame_widgets, text="Информационный центр"
+            master=self._frame_widgets, text="Call-центр"
         )
         self._lbl_center.config(
-            font=(self.cfgWin.FONT, 25, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
+            font=(self.cfgWin.FONT, 25, self.cfgWin.FONT_STYLE), background="#3D517F"
         )
         self._lbl_center.grid(
             row=0, column=0, columnspan=4, padx=10, pady=15
@@ -69,7 +70,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Клиенты"
         )
         self._lbl_clients.config(
-            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
+            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background="#3D517F"
         )
         self._lbl_clients.grid(
             row=1, column=0, columnspan=4, sticky='wens', padx=10, pady=5
@@ -79,7 +80,7 @@ class MyWindow(tk.Tk):
             master=self._frame_widgets, text="Интервал прихода клиентов"
         )
         self._lbl_client.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
             anchor="w"
         )
         self._lbl_client.grid(
@@ -88,167 +89,156 @@ class MyWindow(tk.Tk):
 
         self._client_interval = IntervalParamsFrame(parent=self._frame_widgets)
         self._client_interval.create_widgets()
-        self._client_interval.set_data(data=[10, 2])
+        self._client_interval.change_lbl_minutes_title("секунд")
+        self._client_interval.set_data(data=[6, 3])
         self._client_interval.grid(
             row=3, column=0, columnspan=4, sticky="wens", padx=10, pady=15
+        )
+
+        self._lbl_voice_assistant = self.__create_label(
+            master=self._frame_widgets, text="Голосовой ассистент (ГА)"
+        )
+        self._lbl_voice_assistant.config(
+            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background="#3D517F"
+        )
+        self._lbl_voice_assistant.grid(
+            row=4, column=0, columnspan=4, sticky='wens', padx=10, pady=5
+        )
+
+        self._lbl_prob_voice_assisstant = self.__create_label(
+            master=self._frame_widgets, text="Вероятность облуживая ГА-м"
+        )
+        self._lbl_prob_voice_assisstant.config(
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            anchor="w"
+        )
+        self._lbl_prob_voice_assisstant.grid(
+            row=5, column=0, sticky='wens', padx=10, pady=15
+        )
+
+        self._entry_prob_voice_assisstant = self.__create_entry(
+            master=self._frame_widgets)
+        self._entry_prob_voice_assisstant.config(
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE)
+        )
+        self._entry_prob_voice_assisstant.insert(0, f"{0.15}")
+        self._entry_prob_voice_assisstant.grid(
+            row=5, column=1, columnspan=2, sticky='wens', padx=10, pady=15
         )
 
         self._lbl_operators = self.__create_label(
             master=self._frame_widgets, text="Операторы"
         )
         self._lbl_operators.config(
-            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
+            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background="#3D517F"
         )
         self._lbl_operators.grid(
-            row=4, column=0, columnspan=4, sticky='wens', padx=10, pady=5
+            row=6, column=0, columnspan=4, sticky='wens', padx=10, pady=5
         )
 
         self._lbl_operator1 = self.__create_label(
             master=self._frame_widgets, text="Время обслуживания оператора 1"
         )
         self._lbl_operator1.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
             anchor="w"
         )
         self._lbl_operator1.grid(
-            row=5, column=0, columnspan=4, sticky='wens', padx=10
+            row=7, column=0, columnspan=4, sticky='wens', padx=10
         )
 
         self._operator1_interval = IntervalParamsFrame(
             parent=self._frame_widgets)
         self._operator1_interval.create_widgets()
-        self._operator1_interval.set_data(data=[20, 5])
+        self._operator1_interval.set_data(data=[3, 3])
         self._operator1_interval.grid(
-            row=6, column=0, columnspan=4, sticky="wens", padx=10, pady=15
+            row=8, column=0, columnspan=4, sticky="wens", padx=10, pady=15
         )
 
         self._lbl_operator2 = self.__create_label(
             master=self._frame_widgets, text="Время обслуживания оператора 2"
         )
         self._lbl_operator2.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
             anchor="w"
         )
         self._lbl_operator2.grid(
-            row=7, column=0, columnspan=4, sticky='wens', padx=10
+            row=9, column=0, columnspan=4, sticky='wens', padx=10
         )
 
         self._operator2_interval = IntervalParamsFrame(
             parent=self._frame_widgets)
         self._operator2_interval.create_widgets()
-        self._operator2_interval.set_data(data=[40, 10])
+        self._operator2_interval.set_data(data=[3, 3])
         self._operator2_interval.grid(
-            row=8, column=0, columnspan=4, sticky="wens", padx=10, pady=15)
+            row=10, column=0, columnspan=4, sticky="wens", padx=10, pady=15)
 
         self._lbl_operator3 = self.__create_label(
             master=self._frame_widgets, text="Время обслуживания оператора 3"
         )
         self._lbl_operator3.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
             anchor="w"
         )
         self._lbl_operator3.grid(
-            row=9, column=0, columnspan=4, sticky='wens', padx=10
+            row=11, column=0, columnspan=4, sticky='wens', padx=10
         )
 
         self._operator3_interval = IntervalParamsFrame(
             parent=self._frame_widgets)
         self._operator3_interval.create_widgets()
-        self._operator3_interval.set_data(data=[40, 20])
+        self._operator3_interval.set_data(data=[3, 3])
         self._operator3_interval.grid(
-            row=10, column=0, columnspan=4, sticky="wens", padx=10, pady=15
+            row=12, column=0, columnspan=4, sticky="wens", padx=10, pady=15
+        )
+
+        self._lbl_impatient = self.__create_label(
+            master=self._frame_widgets, text="Нетерпеливость"
+        )
+        self._lbl_impatient.config(
+            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background="#3D517F"
+        )
+        self._lbl_impatient.grid(
+            row=13, column=0, columnspan=4, sticky='wens', padx=10, pady=5
+        )
+
+        self._lbl_impatient_time = self.__create_label(
+            master=self._frame_widgets, text="Максимальное время ожидания звонка в очереди"
+        )
+        self._lbl_impatient_time.config(
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
+            anchor="w"
+        )
+        self._lbl_impatient_time.grid(
+            row=14, column=0, columnspan=4, sticky='wens', padx=10
+        )
+
+        self._impatient_interval = IntervalParamsFrame(
+            parent=self._frame_widgets)
+        self._impatient_interval.create_widgets()
+        self._impatient_interval.set_data(data=[5, 3])
+        self._impatient_interval.grid(
+            row=15, column=0, columnspan=4, sticky="wens", padx=10, pady=15
         )
 
         self._lbl_computers = self.__create_label(
-            master=self._frame_widgets, text="Компьютеры"
+            master=self._frame_widgets, text="Звонки"
         )
         self._lbl_computers.config(
-            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
+            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background="#3D517F"
         )
         self._lbl_computers.grid(
-            row=11, column=0, columnspan=4, sticky='wens', padx=10, pady=5
-        )
-
-        self._lbl_computer1 = self.__create_label(
-            master=self._frame_widgets, text="Время обработки компьютера 1"
-        )
-        self._lbl_computer1.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
-            anchor="w"
-        )
-        self._lbl_computer1.grid(
-            row=12, column=0, sticky='wens', padx=10, pady=15
-        )
-
-        self._entry_computer1 = self.__create_entry(master=self._frame_widgets)
-        self._entry_computer1.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE)
-        )
-        self._entry_computer1.insert(0, f"{15}")
-        self._entry_computer1.grid(
-            row=12, column=1, columnspan=2, sticky='wens', padx=10, pady=15
-        )
-
-        self._lbl_computer1_minutes = self.__create_label(
-            master=self._frame_widgets, text="минут"
-        )
-        self._lbl_computer1_minutes.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
-            anchor="w"
-        )
-        self._lbl_computer1_minutes.grid(
-            row=12, column=3, sticky='wens', padx=10, pady=15
-        )
-
-        self._lbl_computer2 = self.__create_label(
-            master=self._frame_widgets, text="Время обработки компьютера 2"
-        )
-        self._lbl_computer2.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
-            anchor="w"
-        )
-        self._lbl_computer2.grid(
-            row=13, column=0, sticky='wens', padx=10, pady=5
-        )
-
-        self._entry_computer2 = self.__create_entry(master=self._frame_widgets)
-        self._entry_computer2.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE)
-        )
-        self._entry_computer2.insert(0, f"{30}")
-        self._entry_computer2.grid(
-            row=13, column=1, columnspan=2, sticky='wens', padx=10, pady=5
-        )
-
-        self._lbl_computer2_minutes = self.__create_label(
-            master=self._frame_widgets, text="минут"
-        )
-        self._lbl_computer2_minutes.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
-            anchor="w"
-        )
-        self._lbl_computer2_minutes.grid(
-            row=13, column=3, sticky='wens', padx=10, pady=5
-        )
-
-        self._lbl_computers = self.__create_label(
-            master=self._frame_widgets, text="Запросы"
-        )
-        self._lbl_computers.config(
-            font=(self.cfgWin.FONT, 21, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED
-        )
-        self._lbl_computers.grid(
-            row=14, column=0, columnspan=4, sticky='wens', padx=10, pady=10
+            row=16, column=0, columnspan=4, sticky='wens', padx=10, pady=10
         )
 
         self._lbl_count_tasks = self.__create_label(
-            master=self._frame_widgets, text="Количество запросов"
+            master=self._frame_widgets, text="Число звонков за смену"
         )
         self._lbl_count_tasks.config(
-            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background=self.cfgWin.RED,
+            font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
         )
         self._lbl_count_tasks.grid(
-            row=15, column=0, sticky='wens', padx=10, pady=10
+            row=17, column=0, sticky='wens', padx=10, pady=10
         )
 
         self._entry_count_tasks = self.__create_entry(
@@ -257,9 +247,9 @@ class MyWindow(tk.Tk):
         self._entry_count_tasks.config(
             font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE)
         )
-        self._entry_count_tasks.insert(0, f"{300}")
+        self._entry_count_tasks.insert(0, f"{7000}")
         self._entry_count_tasks.grid(
-            row=15, column=1, columnspan=3, sticky='wens', padx=10, pady=10
+            row=17, column=1, columnspan=3, sticky='wens', padx=10, pady=10
         )
 
         self._btn_calc = self.__create_button(
@@ -277,7 +267,7 @@ class MyWindow(tk.Tk):
 
         self._table = Table(master=self._frame_results)
         self._table.config(background="#b0b0b0")
-        self._table.pack(pady=15, side=tk.BOTTOM)
+        self._table.pack(pady=15)
 
     # def __create_display(self, master: tk.Tk | tk.Frame) -> intensity_matrix.Display:
     #     """
@@ -394,8 +384,9 @@ class MyWindow(tk.Tk):
             )
             return
 
-        a = params[0] - params[1]
-        b = params[0] + params[1]
+        # / 60 --- так как время пояления клиентов задается в секундах
+        a = params[0] / 60 - params[1] / 60
+        b = params[0] / 60 + params[1] / 60
 
         print(f"creating client: a = {a}, b = {b}")
 
@@ -450,55 +441,64 @@ class MyWindow(tk.Tk):
 
         return operator1, operator2, operator3
 
-    def __create_computer(self, entry: tk.Entry, num: int):
+    def __create_voice_robot_assistant(self):
         """
-        Метод создает компьютер
+        Метод создает голосового робота помощника
         """
-        t = self.__get_t(
-            entry=entry
-        )
-        if t is None:
+        prob = self._entry_prob_voice_assisstant.get()
+
+        if not self.__is_number(prob):
             messagebox.showwarning(
                 "Ошибка!",
-                f"Компьютер {num} для обработки запросов не был успешно создан!"
+                "Необходимо ввести число --- вероятность полной обработки голосовым ассистентом"
             )
             return
 
-        print(f"creating computer {num}: t = {t}")
+        _prob = 0
 
-        return Computer(t)
+        if checks.check_int(prob):
+            _prob = int(prob)
+        else:
+            _prob = float(prob)
 
-    def _create_computers(self):
-        """
-        Метод создает все компьютеры
-        """
-
-        computer1 = self.__create_computer(
-            entry=self._entry_computer1,
-            num=1
-        )
-        if not computer1:
+        if (_prob <= 0 or _prob > 1):
+            messagebox.showwarning(
+                "Ошибка!",
+                "Вероятность полной обработки голосовым ассистентом --- положительное число от 0 до 1"
+            )
             return
 
-        computer2 = self.__create_computer(
-            entry=self._entry_computer2,
-            num=2
+        return VoiceRobotAssistant(P=_prob)
+
+    def __create_impatient_generator(self):
+        """
+        Метод создает генератор времени максимального ожидания в очереди
+        """
+        params = self.__get_interval(
+            frame=self._impatient_interval
         )
-        if not computer2:
+        if params is None:
+            messagebox.showwarning(
+                "Ошибка!",
+                "генератор времени максимального ожидания в очереди не был успешно создан!"
+            )
             return
 
-        return computer1, computer2
+        a = params[0] - params[1]
+        b = params[0] + params[1]
+
+        return ImpatientGenerator(UniformDistribution(a, b))
 
     def __get_count_tasks(self):
         """
-        Метод позволяет получить необходимое для обслуживания количество заявок
+        Метод позволяет получить количество звонков за смену (именно ПРИШЕДШИХ, а не ОБРАБОТАННЫХ)
         """
         count_tasks = self._entry_count_tasks.get()
 
         if not self.__is_number(count_tasks):
             messagebox.showwarning(
                 "Ошибка!",
-                "Необходимо ввести целое число --- количество запросов на обработку"
+                "Необходимо ввести целое число --- количество звонков"
             )
             return
 
@@ -510,42 +510,13 @@ class MyWindow(tk.Tk):
         if (_count_tasks <= 0):
             messagebox.showwarning(
                 "Ошибка!",
-                "Количество запросов --- целое положительное число"
+                "Количество звонков --- целое положительное число"
             )
             return
 
         print(f"count_tasks = {count_tasks}")
 
         return _count_tasks
-
-    def __get_t(self, entry: tk.Entry):
-        """
-        Метод получает константное время обрабоки запроса компьютером
-        """
-        t = entry.get()
-
-        if not self.__is_number(t):
-            messagebox.showwarning(
-                "Ошибка!",
-                "Необходимо ввести число --- врем обработки запроса"
-            )
-            return
-
-        _t = 0
-
-        if checks.check_int(t):
-            _t = int(t)
-        else:
-            _t = float(t)
-
-        if (_t <= 0):
-            messagebox.showwarning(
-                "Ошибка!",
-                "Время обработки запроса --- положительное число"
-            )
-            return
-
-        return _t
 
     def __simutale_with_event_approach(self):
         """
@@ -556,12 +527,16 @@ class MyWindow(tk.Tk):
         if not client:
             return
 
+        voice_robot_assistant = self.__create_voice_robot_assistant()
+        if not voice_robot_assistant:
+            return
+
         operators = self._create_operators()
         if not operators:
             return
 
-        computers = self._create_computers()
-        if not computers:
+        impatient_generator = self.__create_impatient_generator()
+        if not impatient_generator:
             return
 
         count_tasks = self.__get_count_tasks()
@@ -570,14 +545,11 @@ class MyWindow(tk.Tk):
 
         event_approach = EventApproach(
             client=client,
-            buffer_memory1=BufferMemory(),
-            buffer_memory2=BufferMemory(),
-            computer1=computers[0],
-            computer2=computers[1],
-            operator1=operators[0],
-            operator2=operators[1],
-            operator3=operators[2],
-            count_tasks=count_tasks
+            voice_robot_assistant=voice_robot_assistant,
+            buffer_memory=BufferMemory(),
+            operators=[op for op in operators],
+            impatient_generator=impatient_generator,
+            count_tasks=7000
         )
 
         return event_approach.run()
@@ -594,14 +566,30 @@ class MyWindow(tk.Tk):
         # self._table.create_and_place_table(1, 4, [""], [
         #     "Отказано", "Обслужено", "Общее число запросов", "Вероятность отказа"])
 
-        self._table.create_and_place_table(4, 1, [
-            "Отказано", "Обслужено", "Общее число запросов", "Вероятность отказа"], [""]
+        self._table.create_and_place_table(8, 1, [
+            "Общее число пришедших звонков",
+            "Общее число обработанных звонков",
+            "Число звонков, обработанных ГА",
+            "Число звонков, обработанных операторами из накопителя",
+            "Число звонков, обработанных операторами минуя накопитель",
+            "Число звонков, не дождавшихся начала обслуживания",
+            "Число звонков, ожидающих обслуживания на момент завершения моделирования",
+            "Вероятность того, что звонок не дождется обработки"
+        ], [""]
         )
 
         # data = [[f"{data[0]}", f"{data[1]}", f"{data[2]}", f"{data[3]: .3f}"]]
 
-        data = [[f"{data[0]}"], [f"{data[1]}"],
-                [f"{data[2]}"], [f"{data[3]: .3f}"]]
+        data = [
+            [f"{data[0]}"],
+            [f"{data[1]}"],
+            [f"{data[2]}"],
+            [f"{data[3]}"],
+            [f"{data[4]}"],
+            [f"{data[5]}"],
+            [f"{data[6]}"],
+            [f"{data[7]: .3f}"]
+        ]
 
         self._table.set_data(data=data)
 
