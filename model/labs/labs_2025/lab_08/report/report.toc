@@ -1,4 +1,0 @@
-\babel@toc {russian}{}\relax 
-\contentsline {chapter}{\numberline {1}Техническое задание}{3}{chapter.1}%
-\contentsline {chapter}{\numberline {2}Концептуальная модель и модель в терминах СМО информационного центра}{4}{chapter.2}%
-\contentsline {chapter}{\numberline {3}Эндогенные и Экзогенные переменные и уравнения имитационной модели}{5}{chapter.3}%
