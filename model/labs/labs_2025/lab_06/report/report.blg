@@ -1,9 +1,0 @@
-[0] Config.pm:307> INFO - This is Biber 2.19
-[0] Config.pm:310> INFO - Logfile is 'report.blg'
-[117] biber:340> INFO - === Thu Nov 20, 2025, 10:18:28
-[150] Biber.pm:419> INFO - Reading 'report.bcf'
-[283] Biber.pm:979> INFO - Found 0 citekeys in bib section 0
-[305] bbl.pm:660> INFO - Writing 'report.bbl' with encoding 'UTF-8'
-[305] bbl.pm:763> INFO - Output to report.bbl
-[305] Biber.pm:131> WARN - The file 'report.bcf' does not contain any citations!
-[305] Biber.pm:133> INFO - WARNINGS: 1

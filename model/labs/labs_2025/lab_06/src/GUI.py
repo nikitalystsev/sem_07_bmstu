@@ -106,7 +106,7 @@ class MyWindow(tk.Tk):
         )
 
         self._lbl_prob_voice_assisstant = self.__create_label(
-            master=self._frame_widgets, text="Вероятность облуживая ГА-м"
+            master=self._frame_widgets, text="Вероятность облуживая ГА"
         )
         self._lbl_prob_voice_assisstant.config(
             font=(self.cfgWin.FONT, 18, self.cfgWin.FONT_STYLE), background="#3D517F",
@@ -150,7 +150,7 @@ class MyWindow(tk.Tk):
         self._operator1_interval = IntervalParamsFrame(
             parent=self._frame_widgets)
         self._operator1_interval.create_widgets()
-        self._operator1_interval.set_data(data=[3, 3])
+        self._operator1_interval.set_data(data=[3, 2])
         self._operator1_interval.grid(
             row=8, column=0, columnspan=4, sticky="wens", padx=10, pady=15
         )
@@ -169,7 +169,7 @@ class MyWindow(tk.Tk):
         self._operator2_interval = IntervalParamsFrame(
             parent=self._frame_widgets)
         self._operator2_interval.create_widgets()
-        self._operator2_interval.set_data(data=[3, 3])
+        self._operator2_interval.set_data(data=[3, 2])
         self._operator2_interval.grid(
             row=10, column=0, columnspan=4, sticky="wens", padx=10, pady=15)
 
@@ -187,7 +187,7 @@ class MyWindow(tk.Tk):
         self._operator3_interval = IntervalParamsFrame(
             parent=self._frame_widgets)
         self._operator3_interval.create_widgets()
-        self._operator3_interval.set_data(data=[3, 3])
+        self._operator3_interval.set_data(data=[3, 2])
         self._operator3_interval.grid(
             row=12, column=0, columnspan=4, sticky="wens", padx=10, pady=15
         )
@@ -216,7 +216,7 @@ class MyWindow(tk.Tk):
         self._impatient_interval = IntervalParamsFrame(
             parent=self._frame_widgets)
         self._impatient_interval.create_widgets()
-        self._impatient_interval.set_data(data=[5, 3])
+        self._impatient_interval.set_data(data=[5, 4])
         self._impatient_interval.grid(
             row=15, column=0, columnspan=4, sticky="wens", padx=10, pady=15
         )

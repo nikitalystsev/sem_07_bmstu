@@ -1,3 +1,0 @@
-\babel@toc {russian}{}\relax 
-\contentsline {chapter}{\numberline {1}Техническое задание}{3}{chapter.1}%
-\contentsline {chapter}{\numberline {2}Описание выбранной системы}{4}{chapter.2}%
