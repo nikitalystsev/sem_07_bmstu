@@ -195,7 +195,5 @@ class EventApproach:
                         count_tasks_processed_by_operator_from_buffer += 1
 
             ind += 1
-            
-        count_tasks_processed += count_tasks_processed_by_operator_immediately
         
         return total_count_tasks, count_tasks_processed, count_tasks_processed_by_robot, count_tasks_processed_by_operator_from_buffer, count_tasks_processed_by_operator_immediately, count_tasks_impatient, self._buffer_memory.length(), count_tasks_impatient / (count_tasks_impatient + count_tasks_processed)
