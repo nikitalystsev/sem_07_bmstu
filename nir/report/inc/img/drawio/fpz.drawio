@@ -1,0 +1,101 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.5 Chrome/138.0.7204.251 Electron/37.6.1 Safari/537.36" version="28.2.5">
+  <diagram name="Page-1" id="3b7BDu4vpgOtuoFNMT2E">
+    <mxGraphModel dx="1426" dy="791" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-1" value="&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Модуль модификации коммуникативного поведения робота Ф-2&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="250" y="230" width="340" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-2" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" parent="1" target="ggSus2Sj6oDeFXivAaxe-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="20" y="280" as="sourcePoint" />
+            <mxPoint x="550" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-3" value="БД реакций" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ggSus2Sj6oDeFXivAaxe-2" vertex="1" connectable="0">
+          <mxGeometry x="-0.1654" y="2" relative="1" as="geometry">
+            <mxPoint x="14" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-4" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" parent="1" target="ggSus2Sj6oDeFXivAaxe-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="20" y="388" as="sourcePoint" />
+            <mxPoint x="550" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-5" value="Набор пар &amp;lt;КЦ, вес КЦ&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ggSus2Sj6oDeFXivAaxe-4" vertex="1" connectable="0">
+          <mxGeometry x="0.0088" y="4" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-6" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" parent="1" target="ggSus2Sj6oDeFXivAaxe-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="335" y="40" as="sourcePoint" />
+            <mxPoint x="330" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-7" value="Подход к описанию&lt;div&gt;&amp;nbsp;персональных черт&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ggSus2Sj6oDeFXivAaxe-6" vertex="1" connectable="0">
+          <mxGeometry x="0.2105" y="4" relative="1" as="geometry">
+            <mxPoint x="-59" y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-8" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" target="ggSus2Sj6oDeFXivAaxe-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="420" y="40" as="sourcePoint" />
+            <mxPoint x="550" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-9" value="Правила&amp;nbsp;&lt;div&gt;переформирования&lt;/div&gt;&lt;div&gt;&amp;nbsp;набора КЦ&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ggSus2Sj6oDeFXivAaxe-8" vertex="1" connectable="0">
+          <mxGeometry x="-0.1158" y="3" relative="1" as="geometry">
+            <mxPoint x="-3" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-10" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="1" target="ggSus2Sj6oDeFXivAaxe-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="505" y="40" as="sourcePoint" />
+            <mxPoint x="550" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-11" value="Режим выбора&amp;nbsp;&lt;div&gt;составляющих кадра&lt;/div&gt;&lt;div&gt;&amp;nbsp;поведения роботом&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ggSus2Sj6oDeFXivAaxe-10" vertex="1" connectable="0">
+          <mxGeometry x="0.0421" y="3" relative="1" as="geometry">
+            <mxPoint x="52" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-12" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" target="ggSus2Sj6oDeFXivAaxe-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="420" y="630" as="sourcePoint" />
+            <mxPoint x="330" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-13" value="СУБД реакций&lt;div&gt;робота&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ggSus2Sj6oDeFXivAaxe-12" vertex="1" connectable="0">
+          <mxGeometry x="0.2105" y="4" relative="1" as="geometry">
+            <mxPoint x="-36" y="25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-14" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" parent="1" source="ggSus2Sj6oDeFXivAaxe-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="590" y="280" as="sourcePoint" />
+            <mxPoint x="820" y="283" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-15" value="Модифицированный набор&amp;nbsp;&lt;div&gt;пар &amp;lt;КЦ, вес КЦ&amp;gt;&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ggSus2Sj6oDeFXivAaxe-14" vertex="1" connectable="0">
+          <mxGeometry x="-0.1654" y="2" relative="1" as="geometry">
+            <mxPoint x="14" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-16" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" parent="1" source="ggSus2Sj6oDeFXivAaxe-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="610" y="370" as="sourcePoint" />
+            <mxPoint x="820" y="388" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ggSus2Sj6oDeFXivAaxe-17" value="Выборка применимых составляющих&amp;nbsp;&lt;div&gt;кадра поведения робота&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ggSus2Sj6oDeFXivAaxe-16" vertex="1" connectable="0">
+          <mxGeometry x="-0.1654" y="2" relative="1" as="geometry">
+            <mxPoint x="14" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
